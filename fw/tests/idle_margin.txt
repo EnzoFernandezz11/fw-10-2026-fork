@@ -1,0 +1,22 @@
+# TP7: el timeout de trama incompleta sigue teniendo margen con el scheduler.
+# main.txt espera 150.000 clocks de silencio; aca se esperan 100.000. Si la trama a medias no se
+# descarta antes, el LED GET de abajo se toma como el resto de esa trama y la respuesta no es la
+# esperada.
+baud 32
+gap 0
+skid 2
+timeout 600000
+
+# LED SET 0x55 -> OK
+> A5 5A 04 00 05 00 55 47 C3 3C
+< A5 5A 03 00 85 00 20 C3 3C
+
+# LENGTH dice 7, la trama tiene menos: queda incompleta y se descarta sin responder
+> A5 5A 07 00 05 00 55 47 C3 3C
+wait 100000
+
+# LED GET -> 0x55
+> A5 5A 03 00 05 01 91 C3 3C
+< A5 5A 04 00 85 00 55 4C C3 3C
+
+expect_no_overrun
