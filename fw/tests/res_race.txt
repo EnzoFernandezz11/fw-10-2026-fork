@@ -1,0 +1,63 @@
+# TP7: carrera por el recurso compartido.
+# 16 RES_READ (opcode 0x06, sin payload) con pausas distintas, para que caigan en distintos
+# momentos de la actualizacion que hace la tarea productora. Cada respuesta trae las 8 palabras
+# del recurso (datos variables: xx). fw/tools/check_resource.py verifica con el log de
+# VERBOSE=1 que en cada lectura las 8 palabras valgan lo mismo y que el valor avance.
+baud 32
+gap 0
+skid 2
+timeout 600000
+
+> A5 5A 02 00 06 E1 C3 3C
+< A5 5A 23 00 86 00 xx*32 crc C3 3C
+wait 1000
+> A5 5A 02 00 06 E1 C3 3C
+< A5 5A 23 00 86 00 xx*32 crc C3 3C
+wait 1170
+> A5 5A 02 00 06 E1 C3 3C
+< A5 5A 23 00 86 00 xx*32 crc C3 3C
+wait 1340
+> A5 5A 02 00 06 E1 C3 3C
+< A5 5A 23 00 86 00 xx*32 crc C3 3C
+wait 1510
+> A5 5A 02 00 06 E1 C3 3C
+< A5 5A 23 00 86 00 xx*32 crc C3 3C
+wait 1680
+> A5 5A 02 00 06 E1 C3 3C
+< A5 5A 23 00 86 00 xx*32 crc C3 3C
+wait 1850
+> A5 5A 02 00 06 E1 C3 3C
+< A5 5A 23 00 86 00 xx*32 crc C3 3C
+wait 2020
+> A5 5A 02 00 06 E1 C3 3C
+< A5 5A 23 00 86 00 xx*32 crc C3 3C
+wait 2190
+> A5 5A 02 00 06 E1 C3 3C
+< A5 5A 23 00 86 00 xx*32 crc C3 3C
+wait 2360
+> A5 5A 02 00 06 E1 C3 3C
+< A5 5A 23 00 86 00 xx*32 crc C3 3C
+wait 2530
+> A5 5A 02 00 06 E1 C3 3C
+< A5 5A 23 00 86 00 xx*32 crc C3 3C
+wait 2700
+> A5 5A 02 00 06 E1 C3 3C
+< A5 5A 23 00 86 00 xx*32 crc C3 3C
+wait 2870
+> A5 5A 02 00 06 E1 C3 3C
+< A5 5A 23 00 86 00 xx*32 crc C3 3C
+wait 3040
+> A5 5A 02 00 06 E1 C3 3C
+< A5 5A 23 00 86 00 xx*32 crc C3 3C
+wait 3210
+> A5 5A 02 00 06 E1 C3 3C
+< A5 5A 23 00 86 00 xx*32 crc C3 3C
+wait 3380
+> A5 5A 02 00 06 E1 C3 3C
+< A5 5A 23 00 86 00 xx*32 crc C3 3C
+
+# los comandos de siempre siguen andando
+> A5 5A 04 00 05 00 55 47 C3 3C
+< A5 5A 03 00 85 00 20 C3 3C
+
+expect_no_overrun
